@@ -12,13 +12,30 @@ the MIDI you send to the console.
 
 ## Download
 
-Get **FmxStemDrive-0.1.2-Windows-Setup.exe** from the
+Get **FmxStemDrive-0.2.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/fmx-stemdrive/releases/latest).
 It installs FMX StemDrive, FMX StemDrive MO and StemDrive Return (VST3), the standalone app and
 the manual. A portable zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64 and the Microsoft Edge WebView2 Runtime
 (built into Windows 11).
+
+## New in 0.2.0: StemDrive Reference System
+
+A new built-in insert plays the mix (on the master) or one stem (on a channel
+insert) on an **ultra-high-end hi-fi rig in a listening room**: full-range
+towers near the front wall, linear monoblocks, low-loss cabling. It is the
+same house model as Aether NAM 0.15.0's Cab stage; no product is measured or
+named.
+
+- **Room**: early reflections from the side and back walls (7 to 27 ms).
+- **Stage**: width with a locked centre, so the speakers "disappear".
+- **Wall Bass**: boundary bass from the front wall, 0 to +5 dB at 90 Hz.
+- **Level** and **Mix**.
+
+Zero latency, no compression, no added distortion. Load it with the
+**Ref System** button on the master slot or from any channel's **+ insert**
+menu. Both FMX StemDrive and FMX StemDrive MO have it.
 
 ## New in 0.1.2: FMX StemDrive MO (multi-out instrument)
 

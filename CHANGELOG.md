@@ -1,5 +1,18 @@
 # FMX StemDrive changelog
 
+## 0.2.0 (2026-12-21): StemDrive Reference System
+
+- **StemDrive Reference System**, a new built-in insert: the mix (on the
+  master) or one stem (on a channel insert) plays on an ultra-high-end hi-fi
+  rig in a listening room. Full-range towers near the front wall, linear
+  monoblocks, low-loss cabling; the same house model as Aether NAM 0.15.0's
+  Cab stage. Controls **Room** (early reflections, 7 to 27 ms), **Stage**
+  (width with a locked centre), **Wall Bass** (0 to +5 dB at 90 Hz),
+  **Level** and **Mix**. Zero latency, no compression, no added distortion.
+- Load it with the new **Ref System** button on the master slot, or from any
+  channel's **+ insert** menu. It is saved with the session. Both FMX
+  StemDrive and FMX StemDrive MO have it.
+
 ## 0.1.2 (2026-12-21): FMX StemDrive MO
 
 - **FMX StemDrive MO: the console as a multi-out instrument.** A second

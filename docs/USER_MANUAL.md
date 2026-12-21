@@ -1,4 +1,4 @@
-# FMX StemDrive 0.1.2: User Manual
+# FMX StemDrive 0.2.0: User Manual
 
 FMX StemDrive is **FMX Host 0.5.5 merged into StemDrive Console 0.7.1**: the
 stem console (separators, a drive channel per stem, sidechain key, inserts,
@@ -39,8 +39,8 @@ DAW sidechain ───────── key source for any channel
 |---|---|---|
 | **A, Stem separator** | **StemDrive Split** (built in, 14 stems, zero latency), LALAL.AI Stem Separator (7 stems) or Acon Remix (5 stems), or any VST3 with stem output buses | StemDrive Split · LALAL.AI · Acon Remix · Browse… · Open · ✕ |
 | **B, Drum splitter** | **StemDrive Drums** (built in, 6 stems, zero latency) or Acon Remix Drums (6 stems). It is fed by slot A's **Drum** stem, which is then replaced by Kick, Snare, Hi-Hat, Cymbals, Toms and Drum Other. With slot A empty, it splits the full input. | Acon Remix Drums · Browse… · Open · ✕ |
-| **M, Master insert** | An **FMX Space** or any VST3 effect (limiter, mastering EQ, tape...). **Affects: master mix only** runs it on the summed master. **Affects: all channels + Returns** runs it on every channel, including the ones on StemDrive Returns (see below) | Browse… · Open · ✕ · Bypass · Affects |
-| **Insert (per channel)** | An **FMX Space** (effect or instrument) or any VST3 effect on that one stem, after the drive | + insert · ◱ open · ✕ · B bypass · ⚙ engine |
+| **M, Master insert** | **StemDrive Reference System** (built in, see below), an **FMX Space** or any VST3 effect (limiter, mastering EQ, tape...). **Affects: master mix only** runs it on the summed master. **Affects: all channels + Returns** runs it on every channel, including the ones on StemDrive Returns (see below) | Ref System · FMX Space… · Browse… · Open · ✕ · Bypass · Affects |
+| **Insert (per channel)** | An **FMX Space** (effect or instrument), the **StemDrive Reference System** or any VST3 effect on that one stem, after the drive | + insert · ◱ open · ✕ · B bypass · ⚙ engine |
 
 **Open** shows the hosted plugin's own window. It floats above the DAW, and
 closing it only hides it. Channels are rebuilt automatically whenever slot A or
@@ -113,6 +113,31 @@ whole input, so put it on a drum bus. Stems: **Kick** (below ~120 Hz),
 
 StemDrive Split + StemDrive Drums together makes no sense: Split has no drum
 stem to hand over, so the drum splitter would get the full mix.
+
+## StemDrive Reference System (0.2.0, built in, zero latency)
+
+Plays the mix, or one channel, on an **ultra-high-end hi-fi rig in a listening
+room**: tall full-range towers near the front wall, high-power monoblocks
+behind a very linear preamp, low-loss cabling. It is the same house model as
+Aether NAM 0.15.0's Cab stage (Speakers = Reference system). No product is
+measured or named.
+
+Load it with **Ref System** on the master slot, or from any channel's
+**+ insert** menu (*StemDrive Reference System*). **Open** shows its controls.
+
+| Control | What it does |
+|---|---|
+| **Room** (30 %) | Early reflections from the side and back walls: 8 taps, 7 to 27 ms, crossed between the channels, each darker than the last. Depth without a reverb tail. |
+| **Stage** (50 %) | Width: the centre stays locked (Mid untouched, the sides' lows under 120 Hz stay narrow), the sides go from 0.85x to 1.35x. The speakers "disappear". |
+| **Wall Bass** (50 %) | Boundary bass from the front wall: a low shelf at 90 Hz, 0 to +5 dB. |
+| **Level** (0 dB) | Output trim, -12 to +12 dB. |
+| **Mix** (100 %) | Dry / reference system. |
+
+The voicing stays fixed: deep extension (18 Hz, 4th order), +0.6 dB of
+lower-mid weight at 180 Hz, a relaxed presence region (-1 dB at 2.8 kHz) so a
+loud midrange never shouts, and +1.5 dB of ribbon-tweeter air above 11 kHz.
+The chain has no compression and adds no distortion: dynamics are left alone.
+It is DSP (filters and short delays), so it adds no latency.
 
 ## Channel strip
 
