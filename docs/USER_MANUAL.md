@@ -1,4 +1,4 @@
-# FMX StemDrive 0.1.0: User Manual
+# FMX StemDrive 0.1.2: User Manual
 
 FMX StemDrive is **FMX Host 0.5.5 merged into StemDrive Console 0.7.1**: the
 stem console (separators, a drive channel per stem, sidechain key, inserts,
@@ -260,8 +260,56 @@ sound is identical, sample for sample. It only kicks in when hosted inserts are
 loaded. If a hosted plugin misbehaves (crackles, crashes), switch to single core.
 The separator (LALAL.AI / Remix) still runs on one core.
 
-(The multi-out instrument **StemDrive Console MO** from 0.2.0 is no longer
-shipped. Use the Returns instead.)
+## Every channel on its own DAW track: FMX StemDrive MO (multi-out instrument)
+
+**FMX StemDrive MO** is the same console as an **instrument** with one DAW
+output per channel (**Ch 1 … Ch 16**) plus **Master**. Each stem leaves the
+plugin on its own output, inside the same buffer, so there is no StemDrive
+Return, no send bus and no cross-track timing at all. It is a second plugin
+next to FMX StemDrive; use whichever routing suits the session.
+
+Why an instrument: Cubase and Ableton only give the extra outputs of an
+*instrument* their own mixer tracks. An insert effect always has one stereo
+output. So the song comes in through the instrument's **Audio In** sidechain
+input instead of its track.
+
+**Ableton Live**
+
+1. Put **FMX StemDrive MO** on a **MIDI track**.
+2. Open the device's **Sidechain** section (the triangle in its title bar) and
+   set **Audio From** to the song's track (Post FX).
+3. On the song's track set **Audio To** to **Sends Only**, so you don't hear it
+   twice (the console's Master output carries anything left on Master).
+4. Make one audio track per stem: **Audio From** = the MIDI track, then
+   **FMX StemDrive MO | Ch 1** (Ch 2, …), **Monitor** = **In**.
+5. Load a separator in slot A (StemDrive Split for zero latency).
+
+**Cubase**
+
+1. Add an **Instrument Track** with FMX StemDrive MO.
+2. In the VST Instruments rack (F11), click the outputs button and activate
+   **Ch 1 … Ch n**. Each becomes its own mixer channel.
+3. In the plugin window's title bar, click **Activate Side-Chain**.
+4. Route the song's audio track to the side-chain input (Output Routing, or a
+   send to **FMX StemDrive MO – Side-Chain**).
+
+**Each channel's Out** chooses: **Direct Out** (default: its own Ch n),
+**Both** (Ch n and the console Master) or **Master** (only the console's sum).
+If the DAW has Ch n switched off, the channel falls back to Master, and its
+strip says so in red ("Ch n off in DAW → master").
+
+**What the header shows** (use it when a step above doesn't work):
+
+- **MULTI-OUT x / n**: how many channels are going out on their own Ch output.
+- **AUDIO IN**: what arrives on the sidechain input. **off in DAW** = the DAW has
+  not switched the input on (Ableton: no *Audio From* in the Sidechain section;
+  Cubase: side-chain not activated). **silent** = it is on but nothing plays
+  into it (check the song track's routing and that the song is playing). A dB
+  value = the song arrives.
+
+The DAW's output names stay "Ch 1", "Ch 2" …: VST3 cannot rename them. The
+console window shows which stem is on which Ch number. MO has no send bus, so
+StemDrive Returns stay silent with it.
 
 ## Insert engine (0.6.0): Blue Cat style tools for every insert
 

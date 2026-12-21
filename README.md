@@ -12,13 +12,30 @@ the MIDI you send to the console.
 
 ## Download
 
-Get **FmxStemDrive-0.1.1-Windows-Setup.exe** from the
+Get **FmxStemDrive-0.1.2-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/fmx-stemdrive/releases/latest).
-It installs FMX StemDrive and StemDrive Return (VST3), the standalone app and
+It installs FMX StemDrive, FMX StemDrive MO and StemDrive Return (VST3), the standalone app and
 the manual. A portable zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64 and the Microsoft Edge WebView2 Runtime
 (built into Windows 11).
+
+## New in 0.1.2: FMX StemDrive MO (multi-out instrument)
+
+- **FMX StemDrive MO: the console as a multi-out instrument.** A second
+  plugin (VST3 instrument, code FSdM) with one DAW output per channel
+  (**Ch 1 … Ch 16**) plus **Master**. Every stem leaves on its own output in
+  the same buffer: no StemDrive Return, no send bus, no cross-track timing.
+  The song comes in on its **Audio In** sidechain input (Ableton: the device's
+  Sidechain section; Cubase: Activate Side-Chain). Each channel's **Out** is
+  Direct Out (default), Both or Master; a Ch output switched off in the DAW
+  falls back to Master and the strip says so.
+- **AUDIO IN** in MO's header shows whether the DAW has switched the sidechain
+  input on and whether audio arrives (off in DAW / silent / level), so a
+  routing problem is visible in the plugin window.
+- The installer has an **FMX StemDrive MO** component (on by default).
+
+Setup for Ableton Live and Cubase: [docs/USER_MANUAL.md](docs/USER_MANUAL.md), section *FMX StemDrive MO*.
 
 ## New in 0.1.1: StemDrive Return 0.8.0
 

@@ -1,5 +1,20 @@
 # FMX StemDrive changelog
 
+## 0.1.2 (2026-12-21): FMX StemDrive MO
+
+- **FMX StemDrive MO: the console as a multi-out instrument.** A second
+  plugin (VST3 instrument, code FSdM) with one DAW output per channel
+  (**Ch 1 … Ch 16**) plus **Master**. Every stem leaves on its own output in
+  the same buffer: no StemDrive Return, no send bus, no cross-track timing.
+  The song comes in on its **Audio In** sidechain input (Ableton: the device's
+  Sidechain section; Cubase: Activate Side-Chain). Each channel's **Out** is
+  Direct Out (default), Both or Master; a Ch output switched off in the DAW
+  falls back to Master and the strip says so.
+- **AUDIO IN** in MO's header shows whether the DAW has switched the sidechain
+  input on and whether audio arrives (off in DAW / silent / level), so a
+  routing problem is visible in the plugin window.
+- The installer has an **FMX StemDrive MO** component (on by default).
+
 ## 0.1.1 (2026-12-21): StemDrive Return 0.8.0
 
 - **StemDrive Return 0.8.0: console first = guaranteed zero latency.** Route
