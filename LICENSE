@@ -1,4 +1,4 @@
-FMX StemDrive 0.1.0 (FMX StemDrive, StemDrive Return)
+FMX StemDrive 0.1.1 (FMX StemDrive, StemDrive Return 0.8.0)
 Copyright (C) 2026 NutsoSix
 
 This program is free software: you can redistribute it and/or modify it under
@@ -10,8 +10,8 @@ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
 FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License below for
 more details.
 
-Source code: https://github.com/NutsoSix/stemdrive-console/releases/tag/v0.7.1
-(StemDriveConsole-0.7.1-source.zip). Third-party components and their
+Source code: https://github.com/NutsoSix/fmx-stemdrive/releases/tag/v0.1.1
+(FmxStemDrive-0.1.1-source.zip). Third-party components and their
 licenses are listed in THIRD_PARTY_LICENSES.md.
 
 LALAL.AI, Acon Digital and Remix are trademarks of their owners. StemDrive

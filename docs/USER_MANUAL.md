@@ -160,7 +160,7 @@ Live and any other VST3 host, with no multi-out or instrument routing.
 4. Press play. Each Return track plays its stem. Name the tracks after the stems.
 
 - **Cubase**: if you record-arm a Return track, set its input to *No Bus* or leave the track unarmed. The Return replaces whatever comes in.
-- **Ableton**: set the Return tracks' *Audio From* to **No Input**.
+- **Ableton**: set each Return track's *Audio From* to **the console's track** and *Monitor* to **In** (Return 0.8). Live then always processes the console first, which gives **guaranteed zero latency** (see *Return latency* below). The Return replaces whatever arrives at its input, so you don't hear the console's mix twice. *No Input* still works, with Zero left to the DAW's order.
 
 **Out (per channel on the console)**
 
@@ -187,16 +187,36 @@ consoles claim the same bus, the header says so in red.
 | **Safe (2 blocks)** | 2 buffers, at least 1024 samples | The 0.5 behaviour. |
 
 Zero latency needs the DAW to process the console before, or alongside, the
-Return tracks. Cubase and Ableton spread tracks over cores, which usually
-allows this. Keeping the console's track **above** the Return tracks helps. If
-the DAW runs a Return first on the same core, Zero cannot work there. The
-Return notices within a few buffers, switches itself to **Low (1 block)**, and
-says so in amber ("Zero not possible in this DAW order"). Choose Zero again to
-retry. So for a truly zero-latency chain:
+Return tracks.
+
+**Console first (Return 0.8): guaranteed zero.** Route the console's track into
+each Return track's input (Ableton: *Audio From* = the console's track,
+*Monitor* = In). A track that feeds another must be processed first, so the
+console's audio for this buffer is always ready when the Return starts. Nothing
+waits and nothing can fall back. The Return checks this on every buffer and
+shows it in green: **"Console runs first: zero latency on every block"**.
+
+**Without that routing**, the DAW chooses the order:
+
+- It runs the console at the same time on another core: Zero still works, and
+  the Return waits the fraction of a millisecond the console needs ("zero
+  latency (other core)", with a routing tip in amber).
+- It runs a Return first, on the same thread as the console: Zero cannot work
+  there. The Return sees that the console is queued behind it, so it doesn't
+  wait (no stalled DAW thread). After 2 such buffers it switches to
+  **Low (1 block)** and says so in amber. With a console older than 0.8 (one
+  that doesn't publish its thread), it waits instead and switches after 4 late
+  buffers, as before.
+- Fix the routing later and Zero **comes back by itself** once the console has
+  run first for 64 buffers in a row (each further return asks for twice as
+  many, up to 4096, so a DAW that keeps changing order settles on Low).
+  Choosing Zero in the menu again resets this.
+
+So for a truly zero-latency chain:
 
 - slot A: **StemDrive Split**, or Acon Remix, or empty (not LALAL.AI, which needs about 0.6 s),
 - inserts without lookahead, and oversampling off or **Min phase** (a few samples),
-- Returns on **Zero latency**.
+- Returns on **Zero latency**, fed by the console's track (green line in the Return).
 
 The header then shows **LATENCY 0 · ZERO**.
 
