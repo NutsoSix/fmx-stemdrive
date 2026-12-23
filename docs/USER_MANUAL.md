@@ -1,4 +1,4 @@
-# FMX StemDrive 0.2.0: User Manual
+# FMX StemDrive 0.2.2: User Manual
 
 FMX StemDrive is **FMX Host 0.5.5 merged into StemDrive Console 0.7.1**: the
 stem console (separators, a drive channel per stem, sidechain key, inserts,
@@ -39,7 +39,7 @@ DAW sidechain ───────── key source for any channel
 |---|---|---|
 | **A, Stem separator** | **StemDrive Split** (built in, 14 stems, zero latency), LALAL.AI Stem Separator (7 stems) or Acon Remix (5 stems), or any VST3 with stem output buses | StemDrive Split · LALAL.AI · Acon Remix · Browse… · Open · ✕ |
 | **B, Drum splitter** | **StemDrive Drums** (built in, 6 stems, zero latency) or Acon Remix Drums (6 stems). It is fed by slot A's **Drum** stem, which is then replaced by Kick, Snare, Hi-Hat, Cymbals, Toms and Drum Other. With slot A empty, it splits the full input. | Acon Remix Drums · Browse… · Open · ✕ |
-| **M, Master insert** | **StemDrive Reference System** (built in, see below), an **FMX Space** or any VST3 effect (limiter, mastering EQ, tape...). **Affects: master mix only** runs it on the summed master. **Affects: all channels + Returns** runs it on every channel, including the ones on StemDrive Returns (see below) | Ref System · FMX Space… · Browse… · Open · ✕ · Bypass · Affects |
+| **M, Master insert** | **StemDrive Reference System** (built in, see below), an **FMX Space** or any VST3 effect (limiter, mastering EQ, tape...). **Affects: master mix only** runs it on the summed master. **Affects: all channels + Returns** runs it on every channel, including the ones on StemDrive Returns (see below) | Ref System · Ref System: all channels · FMX Space… · Browse… · Open · ✕ · Bypass · Affects |
 | **Insert (per channel)** | An **FMX Space** (effect or instrument), the **StemDrive Reference System** or any VST3 effect on that one stem, after the drive | + insert · ◱ open · ✕ · B bypass · ⚙ engine |
 
 **Open** shows the hosted plugin's own window. It floats above the DAW, and
@@ -124,6 +124,16 @@ measured or named.
 
 Load it with **Ref System** on the master slot, or from any channel's
 **+ insert** menu (*StemDrive Reference System*). **Open** shows its controls.
+
+**On every channel at once (0.2.1):** click **Ref System: all channels** on the
+master slot (**Ref System: all Ch outs** in FMX StemDrive MO). Every channel
+then runs through its own copy, including channels that leave on their own Ch
+output or a StemDrive Return, and **Open** on the master slot shows one set of
+controls for all of them. The button is lit while this is on; click it again to
+go back to the master mix only. It is a shortcut for loading the Reference
+System on the master slot and choosing **Affects: all channels**, so it
+replaces whatever plugin is in the master slot. A channel that also has the
+Reference System in its own insert plays through it twice.
 
 | Control | What it does |
 |---|---|

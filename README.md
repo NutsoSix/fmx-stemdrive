@@ -12,13 +12,21 @@ the MIDI you send to the console.
 
 ## Download
 
-Get **FmxStemDrive-0.2.0-Windows-Setup.exe** from the
+Get **FmxStemDrive-0.2.2-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/fmx-stemdrive/releases/latest).
 It installs FMX StemDrive, FMX StemDrive MO and StemDrive Return (VST3), the standalone app and
 the manual. A portable zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64 and the Microsoft Edge WebView2 Runtime
 (built into Windows 11).
+
+## New in 0.2.2
+
+- **Browse no longer freezes the plugin.** One click on **+ insert** opens the
+  menu, and file windows always open in front of the DAW.
+- **Ref System on every channel in one click** (from 0.2.1): **Ref System: all
+  Ch outs** in FMX StemDrive MO, **Ref System: all channels** in FMX StemDrive,
+  with one set of controls for all of them.
 
 ## New in 0.2.0: StemDrive Reference System
 

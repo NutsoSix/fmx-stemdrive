@@ -1,5 +1,29 @@
 # FMX StemDrive changelog
 
+## 0.2.2 (2026-12-22): Browse no longer freezes
+
+- **Fixed:** clicking **+ insert** or **Browse…** could freeze the plugin until
+  you clicked outside the DAW, and then needed a second click. The insert menu
+  is now part of the plugin's page, so it cannot block it, and the first click
+  opens it. A click elsewhere or Esc closes it.
+- **Fixed:** file windows (VST3, .fmx, audio files) now belong to the DAW window
+  and come to the front, so they can no longer open behind it. A second click
+  on Browse shows the open window instead of starting another.
+- The menus in the FMX Space window close on a click on the Space's page.
+- The channels scroll vertically when the window is too low to show them whole
+  (the insert row was out of reach at the smallest size).
+
+## 0.2.1 (2026-12-22): Reference System on all channels in one click
+
+- New button on the master slot: **Ref System: all Ch outs** in FMX StemDrive
+  MO, **Ref System: all channels** in FMX StemDrive. It loads the StemDrive
+  Reference System on the master insert and sets it to run on every channel,
+  so every direct Ch output (or StemDrive Return) gets it. **Open** shows one
+  set of controls for all channels. Click again for the master mix only.
+- FMX StemDrive MO: the **Affects** menu and the master hint now name the Ch
+  outputs instead of Returns, which MO does not have.
+- The sound and saved sessions are unchanged.
+
 ## 0.2.0 (2026-12-21): StemDrive Reference System
 
 - **StemDrive Reference System**, a new built-in insert: the mix (on the
