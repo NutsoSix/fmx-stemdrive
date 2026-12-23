@@ -1,4 +1,4 @@
-# FMX StemDrive 0.2.2: User Manual
+# FMX StemDrive 0.2.3: User Manual
 
 FMX StemDrive is **FMX Host 0.5.5 merged into StemDrive Console 0.7.1**: the
 stem console (separators, a drive channel per stem, sidechain key, inserts,

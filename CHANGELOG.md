@@ -1,5 +1,12 @@
 # FMX StemDrive changelog
 
+## 0.2.3 (2026-12-23): published by NutsoSix
+
+The plugins and the installer now name NutsoSix as the publisher (was
+Noizefield). Plugin IDs, the sound and saved sessions are unchanged. A DAW that
+sorts plugins by maker lists them under NutsoSix after a rescan. StemDrive
+Return is 0.8.1 for the same reason and works with every 0.8.0 console.
+
 ## 0.2.2 (2026-12-22): Browse no longer freezes
 
 - **Fixed:** clicking **+ insert** or **Browse…** could freeze the plugin until

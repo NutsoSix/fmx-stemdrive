@@ -5,7 +5,7 @@ FMX StemDrive includes the following third-party components.
 ## FMX Host and StemDrive Console
 
 FMX StemDrive is built from the sources of FMX Host 0.5.5 and StemDrive
-Console 0.7.1 (Noizefield / NutsoSix, AGPLv3).
+Console 0.7.1 (NutsoSix, AGPLv3).
 
 ## Wasmtime
 
