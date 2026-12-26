@@ -12,13 +12,28 @@ the MIDI you send to the console.
 
 ## Download
 
-Get **FmxStemDrive-0.2.3-Windows-Setup.exe** from the
+Get **FmxStemDrive-0.3.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/fmx-stemdrive/releases/latest).
 It installs FMX StemDrive, FMX StemDrive MO and StemDrive Return (VST3), the standalone app and
 the manual. A portable zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64 and the Microsoft Edge WebView2 Runtime
 (built into Windows 11).
+
+## New in 0.3.0: a real console
+
+The window looks like a large-format desk: painted steel channel modules
+between walnut cheeks, knurled knobs with coloured caps (red Gain, amber Drive,
+blue Blend, grey HPF, green Push, brown Duck), stem names on scribble tape, lit
+buttons, LED ladders, long-throw faders with a printed dB scale, the slots as
+rack units and a leather arm rest.
+
+- **New:** a VU meter on the master (0 VU = a peak of -8 dBFS).
+- **Changed:** all channel strips have the same width, an insert's name has a
+  line of its own, and a new window opens a little taller so the faders fit.
+- **New:** on a high-density screen (150 % scaling and more) the desk scales to the
+  window, so a whole strip fits, from Gain to Mute.
+- The sound, the parameters, the shortcuts and saved sessions are unchanged.
 
 ## New in 0.2.3: published by NutsoSix
 

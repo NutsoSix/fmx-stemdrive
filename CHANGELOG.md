@@ -1,5 +1,20 @@
 # FMX StemDrive changelog
 
+## 0.3.0: a real console
+
+The window looks like a large-format desk: painted steel channel modules
+between walnut cheeks, knurled knobs with coloured caps (red Gain, amber Drive,
+blue Blend, grey HPF, green Push, brown Duck), stem names on scribble tape, lit
+buttons, LED ladders, long-throw faders with a printed dB scale, the slots as
+rack units and a leather arm rest.
+
+- **New:** a VU meter on the master (0 VU = a peak of -8 dBFS).
+- **Changed:** all channel strips have the same width, an insert's name has a
+  line of its own, and a new window opens a little taller so the faders fit.
+- **New:** on a high-density screen (150 % scaling and more) the desk scales to the
+  window, so a whole strip fits, from Gain to Mute.
+- The sound, the parameters, the shortcuts and saved sessions are unchanged.
+
 ## 0.2.3 (2026-12-23): published by NutsoSix
 
 The plugins and the installer now name NutsoSix as the publisher (was

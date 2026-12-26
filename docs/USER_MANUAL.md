@@ -1,4 +1,4 @@
-# FMX StemDrive 0.2.3: User Manual
+# FMX StemDrive 0.3.0: User Manual
 
 FMX StemDrive is **FMX Host 0.5.5 merged into StemDrive Console 0.7.1**: the
 stem console (separators, a drive channel per stem, sidechain key, inserts,
@@ -165,6 +165,8 @@ It is DSP (filters and short delays), so it adds no latency.
 | **Fader** | -24 to +12 dB | Channel level. |
 | **M / S** | | Mute / solo. |
 
+Knob caps are coloured by job: red Gain, amber Drive, blue Blend, grey HPF,
+green Push, brown Duck. The master also has a VU meter (0 VU = a peak of -8 dBFS).
 The meter shows the channel level. The thin blue bar shows the key level, and
 red from the top shows the duck reduction. **Key Attack / Release** (top right)
 set the timing for every key.
